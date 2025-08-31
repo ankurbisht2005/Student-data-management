@@ -1,0 +1,8 @@
+<?php
+// Simple session guard
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
+if (!isset($_SESSION['user'])) {
+    header('Location: index.php?login=1&error=Please+log+in');
+    exit;
+}
+?>
